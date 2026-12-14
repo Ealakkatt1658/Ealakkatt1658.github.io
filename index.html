@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eva Alakkatt</title>
+<meta name="description" content="Eva Alakkatt: statistics and econometrics student at the University of Illinois. Product, data and a DIY car scanner.">
+<meta property="og:title" content="Eva Alakkatt">
+<meta property="og:description" content="Statistics and econometrics at Illinois. Product, data, and a 2003 Toyota Avalon that talks to my laptop.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="An interactive personal portfolio website. Visitors drive a small car along a road-trip timeline of work experience, run a simulated car diagnostic scanner in a terminal, try to beat a coin at predicting a stock chart, take a three-question quiz, and filter skills to see where each was used. Deep teal and warm paper colours, elegant serif headlines, postcard illustrations and draggable snapshots. Also known as a resume site, personal homepage or about-me page.">
+<style>
+/* ===== Fonts (stored in the fonts folder, so visitors never contact Google) ===== */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/instrument-sans.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format("woff2")}
+@font-face{font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/kalam.woff2) format("woff2")}
+/* ===== Colours: change these to restyle the whole site ===== */
+:root{
+  color-scheme:light;
+  --paper:#f6f2ea;  /* page */
+  --sand:#ebe3d4;   /* panels */
+  --ink:#1b1a17;    /* text */
+  --muted:#6a6257;  /* quieter text */
+  --sea:#17423f;    /* deep teal bands */
+  --seaink:#f3ede2; /* text on teal */
+  --pink:#d8486f;   /* bougainvillea accent */
+  --pinkd:#b3325a;  /* accent on light ground */
+  --ochre:#e0a548;  /* sun, the car */
+  --term:#141413;   /* terminal */
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(56px,8.5vw,112px);letter-spacing:-.01em}
+h2{font-size:clamp(38px,5vw,56px)}
+h3{font-size:clamp(26px,2.8vw,32px)}
+h2 em{font-style:italic;color:var(--pinkd)}
+.dark h2 em{color:#f08aa6}
+p{margin:0 0 14px;max-width:62ch}
+ul{margin:0;padding-left:18px}
+li{margin-bottom:6px}
+.band{position:relative;padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--sea);color:var(--seaink)}
+.kicker{color:var(--muted);font-size:16px;margin:10px 0 0}
+.dark .kicker{color:#b9cfca}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(28px,4vw,48px)}
+.head p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.btn{min-height:44px;padding:9px 18px;border:1.5px solid currentColor;background:transparent;border-radius:999px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.btn:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.dark .btn:hover{background:var(--seaink);color:var(--sea)}
+.btn.solid{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.solid:hover:not(:disabled){background:#c23a60;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:rgba(23,66,63,.97);color:var(--seaink)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 24px;padding:8px max(5vw,16px)}
+@media(max-width:600px){nav{position:static}.term .meter{width:70px}}
+nav b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:10px 0;opacity:.85}
+nav a:hover{opacity:1;text-decoration:underline}
+
+/* ===== hero ===== */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p.lede{font-size:clamp(19px,1.8vw,22px);line-height:1.5;margin-top:22px;color:#e6dfd2}
+.hero .now{display:flex;align-items:center;gap:10px;margin:22px 0 26px;font-size:15px;color:#b9cfca}
+.hero .now i{width:9px;height:9px;flex:none;border-radius:50%;background:#7fd6a4;box-shadow:0 0 0 4px rgba(127,214,164,.18)}
+.stack{position:relative;height:clamp(380px,40vw,470px)}
+.photo{position:absolute;width:clamp(190px,20vw,250px);background:#fbf8f2;padding:10px 10px 4px;box-shadow:0 2px 3px rgba(0,0,0,.2),0 18px 36px rgba(0,0,0,.35);cursor:grab;touch-action:none;user-select:none;margin:0}
+.photo.drag{cursor:grabbing}
+.photo .shot{aspect-ratio:20/17;overflow:hidden;background:#222}
+.photo .shot svg,.photo .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.photo figcaption{font-family:Kalam,cursive;font-size:17px;color:#3b352d;padding:7px 2px 4px;line-height:1.2}
+.stackhint{font-size:14px;color:#a9c2bd;margin-top:10px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{height:420px}}
+
+/* ===== road trip ===== */
+.map{position:relative;background:var(--sand);border-radius:14px;padding:clamp(10px,2vw,22px) clamp(10px,2vw,22px) 0;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+#pins g{cursor:pointer}
+.odo{position:absolute;top:14px;right:16px;background:var(--term);color:#f3ede2;font:600 15px/1 "JetBrains Mono",monospace;padding:8px 12px;border-radius:6px}
+.odo{z-index:1}@media(max-width:700px){.odo{position:static;display:inline-block;margin:4px 0 8px}}
+.odo small{font:400 12px "Instrument Sans",sans-serif;color:#aaa;margin-left:6px}
+.stops{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 18px}
+.stop{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid transparent;background:transparent;text-align:left;line-height:1.2}
+.stop b{display:block;font-weight:600}
+.stop span{font-size:14px;color:var(--muted)}
+.stop:hover{border-color:#cfc3ad}
+.stop[aria-selected=true]{background:var(--paper);border-color:var(--ink)}
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.postcard{perspective:900px}
+.pcin{background:#fbf8f2;padding:12px;box-shadow:0 2px 3px rgba(0,0,0,.08),0 24px 44px rgba(40,30,10,.2);transform:rotate(-1.5deg);transition:transform .25s ease-out}
+.pcin .art{position:relative;aspect-ratio:3/2;overflow:hidden}
+.pcin .art svg{position:absolute;inset:0;width:100%;height:100%}
+.pcin .greet{position:absolute;left:16px;bottom:10px;color:#fffaf0;font-family:"Instrument Serif",serif;line-height:1;text-shadow:0 1px 10px rgba(0,0,0,.3)}
+.pcin .greet i{font-size:20px;display:block}
+.pcin .greet b{font-weight:400;font-size:clamp(40px,5vw,60px)}
+.pcin .foot{display:flex;justify-content:space-between;gap:10px;padding:10px 4px 2px;font-size:14px;color:var(--muted)}
+.info .when{color:var(--muted);font-size:15px;margin-bottom:6px}
+.info .org{font-size:18px;margin:6px 0 16px;color:var(--pinkd)}
+@media(max-width:820px){.detail{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== projects ===== */
+.projects{background:var(--sand)}
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start;padding-bottom:clamp(48px,6vw,88px);border-bottom:1px solid #cdbfa6;margin-bottom:clamp(48px,6vw,88px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.tags span{font-size:13px;padding:3px 10px;border:1px solid #b9ab92;border-radius:999px;color:var(--muted)}
+.term{background:var(--term);color:#e9e4da;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px rgba(20,15,5,.3)}
+.term .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:#24231f}
+.term .dots{display:flex;gap:6px;margin-right:6px}
+.term .dots i{width:11px;height:11px;border-radius:50%}
+.term .dots i:first-child{background:#e26a5a}.term .dots i:nth-child(2){background:#e0b049}.term .dots i:nth-child(3){background:#68b86e}
+.term .cmd{min-height:38px;padding:6px 14px;border-radius:6px;border:1px solid #3c3a35;background:#1b1a18;color:#e9e4da;font:500 14px "JetBrains Mono",monospace}
+.term .cmd:hover{border-color:#888}
+.term .cmd[aria-pressed=true]{background:#e9e4da;color:var(--term)}
+.term .lbl{margin-left:auto;font-size:13px;color:#8a857b}
+.term pre{margin:0;padding:18px;height:400px;overflow:auto;font:13.5px/1.55 "JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap}
+.term .p{color:#8fd19e}.term .w{color:#f0b35a}.term .r{color:#ff8d84}.term .d{color:#8a857b}
+.meter{display:inline-block;width:120px;height:8px;background:#2c2b27;border-radius:4px;vertical-align:middle;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--ochre);transition:width .45s}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,28px)}
+.card{background:var(--paper);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.chart{width:100%;height:220px;display:block;margin:10px 0 14px}
+.score{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:6px 0 14px;color:var(--muted)}
+.score b{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;line-height:1;color:var(--ink)}
+.verdict{min-height:52px;font-size:16px}
+.quiz .q{font-size:19px;font-weight:600;margin:8px 0 12px}
+.quiz .opts{display:grid;gap:8px}
+.opt{min-height:44px;text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid #cfc3ad;background:transparent}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{border-color:#2e7d4f;background:#e3f1e6;opacity:1}
+.opt.wrong{border-color:var(--pinkd);background:#f8e1e7;opacity:1}
+.wide{margin-top:clamp(20px,3vw,28px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 40px;align-items:start}
+@media(max-width:860px){.feature,.two,.wide{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== skills ===== */
+.finder{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:7px 15px;border-radius:999px;border:1.5px solid #5d8580;background:transparent;color:var(--seaink);font-size:15px}
+.chip:hover{border-color:var(--seaink)}
+.chip[aria-pressed=true]{background:var(--seaink);color:var(--sea);border-color:var(--seaink)}
+.group{margin-bottom:24px}
+.group h3{font-family:"Instrument Sans",sans-serif;font-size:15px;font-weight:600;color:#a9c2bd;margin-bottom:10px}
+.used{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:clamp(20px,3vw,30px);position:sticky;top:90px}
+.used h3{font-size:clamp(30px,3.4vw,40px);margin-bottom:6px}
+.used .note{color:#a9c2bd}
+.used ul{list-style:none;padding:0;margin-top:16px}
+.used li{border-top:1px solid rgba(255,255,255,.14);padding:12px 0;margin:0}
+.used li button{background:none;border:0;padding:4px 0;text-align:left;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-size:18px}
+.used li small{display:block;color:#a9c2bd;font-size:14px}
+.certs{margin-top:28px;color:#cfe0dc;font-size:15px}
+@media(max-width:860px){.finder{grid-template-columns:minmax(0,1fr)}.used{position:static}}
+
+/* ===== contact ===== */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.contact h2{font-size:clamp(52px,8vw,104px)}
+.links a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;padding:16px 0;border-bottom:1px solid #cdbfa6;text-decoration:none;font-size:19px}
+.links a span:first-child{color:var(--muted)}
+.links a:hover span:last-child{color:var(--pinkd)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:24px max(5vw,16px);background:var(--sea);color:#b9cfca;font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+  <b>Eva Alakkatt</b>
+  <a href="#road">Road so far</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="band dark hero">
+  <div class="wrap">
+    <div>
+      <h1>Eva Alakkatt</h1>
+      <p class="lede">I study statistics and econometrics at Illinois, and I like finding out how things actually work: a product in front of real users, a backlog of permit records, a stock market that refused to be predicted, and a 2003 Toyota Avalon I taught to talk to my laptop.</p>
+      <div class="now"><i></i>Now: Product Manager Fellow at Product Space, Urbana</div>
+      <div class="row">
+        <a class="btn solid" href="#road">Take the road trip</a>
+        <a class="btn" href="#projects">Run the car scanner</a>
+      </div>
+    </div>
+    <div>
+      <div class="stack" id="stack" aria-label="Photos. Drag them, or focus one and use the arrow keys. Enter sends a photo to the back."></div>
+      <p class="stackhint">Drag the photos, or tap one to send it to the back.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== ROAD TRIP ===================== -->
+<section id="road" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>The road <em>so far</em></h2><p class="kicker">Pick a stop, or press drive. Arrow keys work too.</p></div>
+      <div class="row"><button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button><button class="btn solid" id="drive" type="button">Drive the whole route</button></div>
+    </div>
+    <div class="map">
+      <div class="odo"><span id="odo">000000</span><small>mi, roughly</small></div>
+      <svg viewBox="0 0 1000 230" role="img" aria-label="A winding road with a stop for each place Eva has worked, and a small car at the selected stop">
+        <path d="M30 170 C 120 70, 210 70, 290 140 S 450 200, 540 120 S 690 30, 780 110 S 920 180, 975 80" fill="none" stroke="#cdbfa6" stroke-width="22" stroke-linecap="round"/>
+        <path id="route" d="M30 170 C 120 70, 210 70, 290 140 S 450 200, 540 120 S 690 30, 780 110 S 920 180, 975 80" fill="none" stroke="#fbf8f2" stroke-width="2.5" stroke-dasharray="14 12"/>
+        <g id="scenery"></g>
+        <g id="pins"></g>
+        <g id="car">
+          <ellipse cx="0" cy="4" rx="34" ry="5" fill="#000" opacity=".18"/>
+          <path d="M-34 -2 L-33 -14 Q-31 -20 -20 -21 L-10 -22 Q-2 -33 10 -34 L20 -34 Q29 -33 34 -22 L35 -20 Q38 -18 38 -12 L38 -2 Z" fill="#e0a548"/>
+          <path d="M-7 -22 Q0 -31 9 -31 L9 -22Z M13 -31 L19 -31 Q26 -30 30 -22 L13 -22Z" fill="#33403f"/>
+          <circle cx="-20" cy="-2" r="7" fill="#1b1a17"/><circle cx="24" cy="-2" r="7" fill="#1b1a17"/>
+          <circle cx="-20" cy="-2" r="3" fill="#cfc6b6"/><circle cx="24" cy="-2" r="3" fill="#cfc6b6"/>
+        </g>
+      </svg>
+      <div class="stops" id="stops" role="tablist" aria-label="Stops on the road"></div>
+    </div>
+    <div class="detail" id="detail" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section id="projects" class="band projects">
+  <div class="wrap">
+    <div class="head"><div><h2>Things I've <em>built</em></h2><p class="kicker">Each one runs right here. Go ahead and press things.</p></div></div>
+
+    <div class="feature" id="p-avalon">
+      <div>
+        <h3>Avalon Scanner</h3>
+        <div class="tags"><span>Python</span><span>python-OBD</span><span>OBD-II</span><span>vLinker FS USB</span></div>
+        <p>When the check-engine light comes on in my 2003 Toyota Avalon, I'd rather read the code myself. So I wrote a Python tool that talks to the car through a USB OBD-II adapter. It reads trouble codes and explains them, including Toyota-specific ones, checks smog-test readiness, and streams live engine data to the screen while logging it to CSV.</p>
+        <p>The '03 speaks an old, slow protocol, ISO 9141-2, so the first handshake takes a while. The tool has a demo mode that simulates the car, and that's what runs in this terminal.</p>
+        <p class="note">Inspired by an open-source DIY scanner on GitHub. Don't read the laptop while driving.</p>
+      </div>
+      <div class="term">
+        <div class="bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <button class="cmd" type="button" data-cmd="info" aria-pressed="false">info</button>
+          <button class="cmd" type="button" data-cmd="codes" aria-pressed="false">codes</button>
+          <button class="cmd" type="button" data-cmd="live" aria-pressed="false">live</button>
+          <button class="cmd" type="button" data-cmd="clear" aria-pressed="false">clear</button>
+          <span class="lbl">demo mode</span>
+        </div>
+        <pre id="out" aria-live="polite"></pre>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card" id="p-spy">
+        <h3>Can you beat a coin?</h3>
+        <div class="tags"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>yfinance</span></div>
+        <p>My SPY project asked whether 9 technical features could predict tomorrow's direction. Try it yourself first: will the next day close up or down?</p>
+        <svg class="chart" id="chart" role="img" aria-label="Simulated price chart"></svg>
+        <div class="score"><span>Right <b id="hits">0</b></span><span>Guesses <b id="tries">0</b> of 10</span></div>
+        <div class="row"><button class="btn solid" id="up" type="button">Up tomorrow</button><button class="btn" id="down" type="button">Down tomorrow</button><button class="btn" id="reset" type="button">New chart</button></div>
+        <p class="verdict" id="verdict" aria-live="polite" style="margin-top:16px"></p>
+        <p class="note">Prices here are a simulated random walk, not real SPY data.</p>
+        <p style="margin:0"><a href="https://github.com/Ealakkatt1658/spy-quant-project">See the real project on GitHub</a></p>
+      </div>
+      <div class="card quiz" id="p-quiz">
+        <h3>Quiz game, in miniature</h3>
+        <div class="tags"><span>C++</span><span>linked lists</span><span>CSV</span></div>
+        <p>My C++ console quiz game loads questions from CSV, runs on a linked-list engine, has human-vs-human and human-vs-AI modes, and writes score reports. Here's a three-question version, about me.</p>
+        <div id="quiz" aria-live="polite"></div>
+        <p style="margin:14px 0 0"><a href="https://github.com/Ealakkatt1658/quiz-game-cpp">See the game on GitHub</a></p>
+      </div>
+    </div>
+    <div class="card wide" id="p-mm">
+      <div><h3>Maternal mortality data analysis</h3><div class="tags"><span>C++</span><span>CDC public data</span></div></div>
+      <p style="margin:0">A C++ program that looks at maternal mortality patterns across the US using the CDC's Multiple Cause of Death dataset. It parses the raw CSV into 2D vectors, with reusable functions to show full records or inspect single entries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills" class="band dark">
+  <div class="wrap">
+    <div class="head"><div><h2>Skills, <em>with receipts</em></h2><p class="kicker">Pick a skill to see where I've actually used it.</p></div></div>
+    <div class="finder">
+      <div id="groups"></div>
+      <aside class="used" id="used" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="band contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's <em>talk.</em></h2>
+      <p class="kicker" style="font-size:18px">Internships, product work, data projects, or a good used-car story. I read everything.</p>
+    </div>
+    <div>
+      <div class="links">
+        <a href="mailto:ealakkatt@gmail.com"><span>Email</span><span>ealakkatt@gmail.com</span></a>
+        <a href="https://github.com/Ealakkatt1658"><span>GitHub</span><span>github.com/Ealakkatt1658</span></a>
+        <a href="https://www.linkedin.com/in/evaalakkatt"><span>LinkedIn</span><span>linkedin.com/in/evaalakkatt</span></a>
+      </div>
+      <button class="btn" id="copy" type="button" style="margin-top:20px">Copy my email</button>
+    </div>
+  </div>
+</section>
+<footer>Eva Alakkatt, 2026. Built by hand in HTML, CSS and JavaScript.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
